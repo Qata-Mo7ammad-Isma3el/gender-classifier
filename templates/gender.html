@@ -1,0 +1,53 @@
+{%extends 'base.html'%}
+
+{% block bodyblock %}
+<div class="container">
+    <div class="row">
+        <div class="col">
+            <!--form : upload the image-->
+            <br><br>
+            <h3 class="display-8">Gender Classification</h3>
+            <p>
+                Upload an image (.jpg , .jpeg, .png), our model will
+                detect face first and then predict gender based on face (Male or Female)
+            </p>
+            <!--Upload image form-->
+            <form action="#" method="POST" enctype="multipart/form-data">
+                <div class="input-group">
+                    <input type="file" class="form-control" name="image_name" required>
+                    <input type="submit" value="Upload & Predict" class="btn btn-outline-primary">
+                </div>
+            </form>
+        </div>
+        <div class="col-8">
+            <!--report : predication image, reporting (gender), eigen image probability score-->
+            <!--predicted image-->
+            <br><br>
+            <h3 class="display-8">Predicated Image</h3>
+            <img src="/static/predict/prediction_image.jpg" class='img-fluid' width="500" alt="">
+            <!--reporting-->
+            <hr>
+            <br>
+            <table class="table table-hover table-striped">
+                <th>Detection Face</th>
+                <th>Eigen Image</th>
+                <th>predication Gender</th>
+                <th>Score</th>
+                {% for element in report %}
+                <tr>
+                        <td>
+                            <img src="{{ url_for('static', filename='predict/' + element[0]) }}" height="100" class="image-fluid" alt="">
+                        </td>
+                        <td>
+                            <img src="{{ url_for('static', filename='predict/' + element[1]) }}" height="100" class="image-fluid" alt="">
+                        </td>
+                        <td>{{ element[2] }}</td>
+                        <td>{{ element[3] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
